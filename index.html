@@ -1,0 +1,3882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amitesh Finserv | Your One-Stop Financial Solutions Partner</title>
+  <meta name="description" content="Amitesh Finserv is Indore's trusted Loan DSA and AMFI Registered investment advisor. Home Loans, Business Loans, Mutual Funds, and SIP.">
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       DESIGN SYSTEM & CSS VARIABLES
+       ========================================== */
+    :root {
+      --background: #FFFFFF;
+      --primary: #111827;
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      
+      /* Tint colors for Fivetran style cards */
+      --tint-blue: #EFF6FF;
+      --tint-green: #F0FDF4;
+      --tint-yellow: #FEFCE8;
+      --tint-purple: #F5F3FF;
+      
+      --bg-light: #F9FAFB;
+      --bg-dark: #0F172A;
+      --border: #E5E7EB;
+      --text-muted: #6B7280;
+      --text-body: #4B5563;
+      --gold: #F59E0B;
+      --success: #10B981;
+      --error: #EF4444;
+      
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+      
+      --transition: all 0.2s ease;
+      --header-height: 72px;
+    }
+
+    /* ==========================================
+       RESET & BASE STYLES
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      padding-top: var(--header-height);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* Large Headings Fivetran/ShipBob Style */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--text-body);
+      margin-bottom: 1.5rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 6.5rem 0;
+      background-color: var(--background);
+    }
+
+    section.light-bg {
+      background-color: var(--bg-light);
+    }
+
+    /* Outlined / Solid button states */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      font-weight: 600;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--border);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-light);
+      border-color: var(--primary);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       NAVIGATION HEADER (FIVETRAN STYLE)
+       ========================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
+
+    header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .logo-diamond {
+      width: 16px;
+      height: 16px;
+      background-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .logo-brand {
+      color: var(--primary);
+    }
+
+    .logo-sub {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #374151;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-ghost-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .nav-ghost-link:hover {
+      color: var(--accent);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background-color: var(--primary);
+      margin: 5px 0;
+      transition: var(--transition);
+    }
+
+    .mobile-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .mobile-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ==========================================
+       HERO SECTION (SHIPBOB STYLE)
+       ========================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-label-badge {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      background-color: var(--tint-blue);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-subheading {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    /* Custom Checkmark list */
+    .hero-check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .hero-check-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--tint-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .hero-check-icon svg {
+      width: 11px;
+      height: 11px;
+      fill: var(--accent);
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    /* Right side Floating Card & Stat Bubbles */
+    .hero-right-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .hero-testimonial-card {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-avatar-initials {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-client-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hero-client-location {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-quote {
+      font-size: 0.875rem;
+      color: var(--text-body);
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-rating-stars {
+      display: flex;
+      gap: 0.15rem;
+    }
+
+    .hero-rating-stars svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--gold);
+    }
+
+    .hero-stats-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .hero-stat-bubble {
+      flex: 1;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem;
+      text-align: center;
+    }
+
+    .hero-stat-bubble-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .hero-stat-bubble-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Partner Trust Bar */
+    .hero-trust-bar {
+      margin-top: 5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 2rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .hero-trust-lbl {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .hero-trust-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero-trust-item {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .hero-trust-dot {
+      color: var(--border);
+    }
+
+    /* ==========================================
+       SERVICES SECTION (FIVETRAN TINT STYLE)
+       ========================================== */
+    .services-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-top: 3.5rem;
+    }
+
+    .service-tint-card {
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: var(--transition);
+      position: relative;
+      min-height: 180px;
+    }
+
+    /* Background tints rotating */
+    .service-tint-card:nth-child(4n+1) { background-color: var(--tint-blue); }
+    .service-tint-card:nth-child(4n+2) { background-color: var(--tint-green); }
+    .service-tint-card:nth-child(4n+3) { background-color: var(--tint-yellow); }
+    .service-tint-card:nth-child(4n+4) { background-color: var(--tint-purple); }
+
+    .service-tint-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .service-tint-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .service-tint-desc {
+      font-size: 0.8125rem;
+      color: var(--text-body);
+      margin-bottom: 0;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+
+    .service-tint-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .service-tint-icon svg {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+
+    .service-tint-arrow {
+      position: absolute;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      transition: var(--transition);
+    }
+
+    .service-tint-card:hover .service-tint-arrow {
+      color: var(--accent);
+      transform: translateX(4px);
+    }
+
+    /* Services last row center alignment utility */
+    .services-grid-centered-row {
+      grid-column: span 4;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+    }
+
+    /* ==========================================
+       DARK CTA STRIP (FIVETRAN STYLE)
+       ========================================== */
+    .dark-cta-strip {
+      background-color: var(--bg-dark);
+      padding: 4.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* CSS dot pattern background overlay */
+    .dark-cta-strip::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .dark-cta-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .dark-cta-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .btn-bright-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-bright-blue:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* ==========================================
+       WHY CHOOSE US (STATS BANNER)
+       ========================================== */
+    .why-stats-section {
+      background-color: var(--bg-light);
+      padding: 5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .why-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .why-stat-col {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Vertical lines between columns */
+    .why-stat-col:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -1rem;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background-color: var(--border);
+    }
+
+    .why-stat-num {
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .why-stat-lbl {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================
+       ABOUT + TIMELINE SECTION
+       ========================================== */
+    .about-timeline-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-pullquote {
+      border-left: 4px solid var(--accent);
+      padding-left: 1.5rem;
+      margin: 2.25rem 0;
+      font-size: 1.125rem;
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Vertical timeline on right side */
+    .vertical-timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .vertical-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background-color: var(--border);
+    }
+
+    .timeline-node {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-node:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 3px solid var(--accent);
+      z-index: 2;
+    }
+
+    .timeline-node-year {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-node-text {
+      font-size: 0.875rem;
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    /* ==========================================
+       HOW IT WORKS
+       ========================================== */
+    .how-pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+      margin-top: 4rem;
+      position: relative;
+    }
+
+    .how-pipeline-step {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .how-pipeline-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      background-color: #FFFFFF;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .how-pipeline-step:hover .how-pipeline-circle {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .how-pipeline-title {
+      font-size: 1.125rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .how-pipeline-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      max-width: 260px;
+      margin-bottom: 0;
+    }
+
+    /* Separator line */
+    .how-pipeline-dashed {
+      position: absolute;
+      top: 25px;
+      left: calc(16.66% + 25px);
+      width: calc(66.66% - 50px);
+      height: 2px;
+      border-top: 2px dashed var(--border);
+      z-index: 1;
+    }
+
+    /* ==========================================
+       LOAN PRODUCTS
+       ========================================== */
+    .loan-nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-top: 3rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .loan-nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .loan-nav-tab {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.25rem;
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .loan-nav-tab:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .loan-nav-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .loan-details-panel {
+      display: none;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 4.5rem;
+      padding: 3rem 0 0;
+      animation: paneFadeIn 0.3s ease;
+    }
+
+    .loan-details-panel.active {
+      display: grid;
+    }
+
+    @keyframes paneFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .loan-pane-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .loan-check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    .loan-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--text-body);
+    }
+
+    .loan-check-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--tint-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .loan-check-circle svg {
+      width: 10px;
+      height: 10px;
+      fill: var(--accent);
+    }
+
+    .loan-summary-card {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .loan-summary-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.85rem;
+    }
+
+    .loan-summary-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .loan-summary-lbl {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .loan-summary-val {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* ==========================================
+       MUTUAL FUNDS & SIP SECTION
+       ========================================== */
+    .sip-grid-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .sip-bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .sip-bullet-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .sip-bullet-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--tint-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sip-bullet-circle svg {
+      width: 12px;
+      height: 12px;
+      fill: var(--accent);
+    }
+
+    .sip-bullet-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .sip-bullet-desc {
+      font-size: 0.8125rem;
+      color: var(--text-body);
+      margin-bottom: 0;
+    }
+
+    /* ==========================================
+       FINANCIAL CALCULATORS SECTION
+       ========================================== */
+    #calculators {
+      background-color: #F0F4FF;
+      padding: 5rem 0;
+    }
+
+    .calc-section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .calc-section-header h2 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .calc-section-header p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    /* Tab Bar */
+    .calc-tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .calc-pill-tab {
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.65rem 1.25rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: var(--transition);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .calc-pill-tab:hover {
+      background-color: var(--tint-blue);
+    }
+
+    .calc-pill-tab.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Calculator Card */
+    .calc-container {
+      display: none;
+    }
+
+    .calc-container.active {
+      display: block;
+    }
+
+    .calc-card {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+      padding: 28px;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      position: relative;
+    }
+
+    /* Vertical Divider between columns */
+    .calc-card::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      bottom: 28px;
+      left: 50%;
+      width: 1px;
+      background-color: var(--border);
+    }
+
+    /* Input Box Styles */
+    .calc-input-box {
+      border: 1.5px solid #1A1F36;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      background-color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.75rem;
+      transition: var(--transition);
+    }
+
+    .calc-input-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .calc-input-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .calc-input-wrapper {
+      display: flex;
+      align-items: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1A1F36;
+    }
+
+    .calc-input-prefix {
+      margin-right: 0.15rem;
+      user-select: none;
+    }
+
+    .calc-input-field {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1A1F36;
+      width: 100%;
+      outline: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Remove arrows for inputs */
+    .calc-input-field::-webkit-outer-spin-button,
+    .calc-input-field::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .calc-input-field[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Slider Styles */
+    .calc-slider-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .calc-slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .calc-slider-lbl {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .calc-slider-val-display {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .calc-slider-control {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      outline: none;
+      -webkit-appearance: none;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .calc-slider-control::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .calc-slider-control::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .calc-slider-limits {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.35rem;
+    }
+
+    .calc-limit-txt {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Toggle pills in left column */
+    .calc-toggle-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .calc-toggle-lbl {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+      display: block;
+    }
+
+    .calc-pill-toggles {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .calc-toggle-btn {
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .calc-toggle-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .calc-info-badge {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      background-color: var(--tint-blue);
+      color: var(--accent);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      margin-top: 0.25rem;
+    }
+
+    .calc-note-box {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: -1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Right column (results) styles */
+    .calc-results-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .calc-results-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .calc-result-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .calc-result-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .calc-chart-and-details {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .calc-chart-container {
+      width: 180px;
+      height: 180px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .calc-chart-canvas {
+      width: 180px;
+      height: 180px;
+    }
+
+    .calc-details-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    .calc-detail-row {
+      padding-left: 0.85rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .calc-detail-row.border-blue {
+      border-left: 3px solid var(--accent);
+    }
+
+    .calc-detail-row.border-orange {
+      border-left: 3px solid var(--gold);
+    }
+
+    .calc-detail-row.border-green {
+      border-left: 3px solid var(--success);
+    }
+
+    .calc-detail-row.border-gray {
+      border-left: 3px solid var(--text-muted);
+    }
+
+    .calc-row-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .calc-row-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .calc-row-val.bold-text {
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .calc-tax-note {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--success);
+      background-color: var(--tint-green);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      align-self: flex-start;
+    }
+
+    .calc-yield-note {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--tint-yellow);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 1.25rem;
+      align-self: flex-start;
+    }
+
+    /* Eligibility breakdown card */
+    .calc-breakdown-card {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .calc-breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .calc-breakdown-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .calc-breakdown-lbl {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .calc-breakdown-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .calc-breakdown-val.blue-highlight {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .calc-disclaimer {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 1rem;
+    }
+
+    /* Orange CTA buttons */
+    .btn-orange {
+      background-color: var(--gold);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .btn-orange:hover {
+      background-color: #D97706;
+      color: #FFFFFF;
+    }
+
+    /* Benefits grid inside SIP section */
+    .sip-visual-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .sip-benefit-card {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .sip-benefit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .sip-benefit-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .sip-benefit-card-desc {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 0;
+    }
+
+    /* Mobile Responsive Calculations */
+    @media (max-width: 768px) {
+      .calc-card {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .calc-card::after {
+        display: none;
+      }
+
+      .calc-chart-and-details {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .calc-details-rows {
+        align-items: stretch;
+      }
+    }
+
+    /* ==========================================
+       TESTIMONIALS
+       ========================================== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .testimonial-card {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .test-rating {
+      display: flex;
+      gap: 0.15rem;
+    }
+
+    .test-rating svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--gold);
+    }
+
+    .test-quote {
+      font-size: 0.875rem;
+      color: var(--text-body);
+      font-style: italic;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .test-client-block {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .test-avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--tint-blue);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .test-avatar-circle.green { background-color: var(--tint-green); color: var(--success); }
+    .test-avatar-circle.purple { background-color: var(--tint-purple); color: #8B5CF6; }
+
+    .test-client-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .test-client-name {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .test-client-city {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       CONTACT SECTION & FORM
+       ========================================== */
+    .contact-card-centered {
+      text-align: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-details-list-horizontal {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .contact-details-item-card {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem 1.75rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .contact-details-item-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .contact-icon-circle-lg {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--tint-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--accent);
+    }
+
+    .contact-icon-circle-lg svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .contact-details-item-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-details-item-card p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 0;
+      word-break: break-word;
+    }
+
+    .contact-details-item-card p a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-details-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .contact-details-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-details-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--tint-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon-circle svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+    }
+
+    .contact-info-block h4 {
+      font-size: 0.9375rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-info-block p, .contact-info-block a {
+      font-size: 0.875rem;
+      color: var(--text-body);
+    }
+
+    .contact-info-block a:hover {
+      color: var(--accent);
+    }
+
+    /* Badges list on Left */
+    .contact-badges-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .contact-badge-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background-color: var(--tint-blue);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Form on Right */
+    .contact-form-container {
+      background-color: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group-block {
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+
+    .form-group-lbl {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-input-field {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--background);
+      color: var(--primary);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input-field:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Modern user validation interaction */
+    .form-input-field:user-invalid {
+      border-color: var(--error);
+      background-color: rgba(239, 68, 68, 0.01);
+    }
+
+    .form-input-field:user-valid {
+      border-color: var(--success);
+      background-color: rgba(16, 185, 129, 0.01);
+    }
+
+    .form-input-error {
+      display: none;
+      color: var(--error);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    .form-input-field:user-invalid ~ .form-input-error {
+      display: block;
+    }
+
+    textarea.form-input-field {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .submission-feedback {
+      display: none;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .submission-feedback.active {
+      display: block;
+      background-color: rgba(16, 185, 129, 0.12);
+      color: #065f46;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    /* ==========================================
+       FOOTER (DARK COLOR THEME)
+       ========================================== */
+    footer {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 5.5rem 0 2rem;
+    }
+
+    .footer-grid-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr 1fr 1fr;
+      gap: 3.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand-title {
+      font-size: 1.5rem;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-top: 0.75rem;
+    }
+
+    .footer-col-title {
+      font-size: 0.8125rem;
+      color: #FFFFFF;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+    }
+
+    .footer-list-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-link-node a {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-link-node a:hover {
+      color: #FFFFFF;
+    }
+
+    .footer-contact-info-node {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .footer-contact-info-node svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .footer-bottom-strip {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy-text {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-compliance-text {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN BREAKPOINTS
+       ========================================== */
+    @media (max-width: 1024px) {
+      h1 { font-size: 2.75rem; }
+      h2 { font-size: 1.85rem; }
+      .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-right-container { max-width: 500px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid-centered-row { grid-template-columns: repeat(2, 1fr); grid-column: span 2; }
+      .why-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+      .why-stat-col:nth-child(2)::after { display: none; }
+      .why-stat-col:nth-child(even)::after { display: none; }
+      .about-timeline-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .loan-details-panel { grid-template-columns: 1fr; gap: 2rem; }
+      .sip-grid-split { grid-template-columns: 1fr; gap: 3rem; }
+      .sip-calculator-card { max-width: 500px; }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-details-list-horizontal { grid-template-columns: 1fr; gap: 1.5rem; }
+      .footer-grid-layout { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+      .nav-menu {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        right: 0;
+        background-color: #FFFFFF;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-menu.open {
+        max-height: 400px;
+        opacity: 1;
+      }
+      .nav-item {
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-link {
+        display: block;
+        padding: 1rem 0;
+      }
+      .nav-link::after { display: none; }
+      .nav-actions {
+        display: none; /* Hide ghost link + pill CTA in header on mobile */
+      }
+      .how-pipeline-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .how-pipeline-dashed { display: none; }
+      .why-stats-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .why-stat-col::after { display: none !important; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 2.25rem; }
+      h2 { font-size: 1.5rem; }
+      .hero-ctas { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+      .hero-stats-row { flex-direction: column; gap: 0.75rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-grid-centered-row { grid-template-columns: 1fr; grid-column: span 1; }
+      .hero-trust-bar { justify-content: center; text-align: center; }
+      .hero-trust-list { justify-content: center; }
+      .contact-form-container { padding: 1.5rem; }
+      .footer-grid-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVIGATION HEADER
+       ========================================== -->
+  <header>
+    <div class="container">
+      <a href="#hero" class="logo-container" aria-label="Amitesh Finserv Home">
+        <div class="logo-diamond"></div>
+        <span class="logo-brand">Amitesh</span>
+        <span class="logo-sub">Finserv</span>
+      </a>
+
+      <!-- Hamburger toggle mobile menu -->
+      <button class="mobile-toggle" aria-expanded="false" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="#services" class="nav-link">Services</a></li>
+          <li class="nav-item"><a href="#how-it-works" class="nav-link">How It Works</a></li>
+          <li class="nav-item"><a href="#loans" class="nav-link">Loans</a></li>
+          <li class="nav-item"><a href="#sip" class="nav-link">Mutual Funds</a></li>
+          <li class="nav-item"><a href="#calculators" class="nav-link">Calculators</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="nav-ghost-link">Contact Us</a>
+        <a href="#contact" class="btn btn-primary" style="border-radius: 9999px; font-size: 0.8125rem;">Get Free Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       HERO SECTION
+       ========================================== -->
+  <section id="hero" style="padding-bottom: 4rem;">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left-col">
+          <span class="hero-label-badge">AMFI Registered · Since 2008</span>
+          <h1>Smarter Loans.<br>Smarter Investments.<br>Smarter Future.</h1>
+          <p class="hero-subheading">
+            Amitesh Finserv has been Indore's most trusted financial partner since 2008 — from home loans to mutual funds, we guide you every step of the way.
+          </p>
+          
+          <ul class="hero-check-list">
+            <li class="hero-check-item">
+              <div class="hero-check-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </div>
+              <span>End-to-end loan processing with major banks & NBFCs</span>
+            </li>
+            <li class="hero-check-item">
+              <div class="hero-check-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </div>
+              <span>AMFI-registered mutual fund & SIP advisory</span>
+            </li>
+            <li class="hero-check-item">
+              <div class="hero-check-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              </div>
+              <span>18+ years of trusted financial guidance in Indore</span>
+            </li>
+          </ul>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary" style="border-radius: 9999px;">Get Free Consultation</a>
+            <a href="#services" class="btn btn-ghost">Explore Services &rarr;</a>
+          </div>
+        </div>
+
+        <div class="hero-right-container">
+          <!-- Floating Testimonial Card -->
+          <div class="hero-testimonial-card">
+            <div class="hero-card-header">
+              <div class="hero-avatar-initials">RS</div>
+              <div>
+                <span class="hero-client-name">Rohit & Priya Sharma</span>
+                <span class="hero-client-location">Indore, MP</span>
+              </div>
+            </div>
+            <p class="hero-quote">
+              "Amitesh sir helped us get our home loan approved in just 12 days. Truly end-to-end service, we didn't have to follow up with the bank even once."
+            </p>
+            <div class="hero-rating-stars">
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </div>
+          </div>
+
+          <!-- Quick Stats Row below floating card -->
+          <div class="hero-stats-row">
+            <div class="hero-stat-bubble">
+              <span class="hero-stat-bubble-val">18+</span>
+              <span class="hero-stat-bubble-lbl">Years active</span>
+            </div>
+            <div class="hero-stat-bubble">
+              <span class="hero-stat-bubble-val">500+</span>
+              <span class="hero-stat-bubble-lbl">Clients</span>
+            </div>
+            <div class="hero-stat-bubble">
+              <span class="hero-stat-bubble-val">20+</span>
+              <span class="hero-stat-bubble-lbl">Bank Partners</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Bar strip -->
+      <div class="hero-trust-bar">
+        <span class="hero-trust-lbl">Trusted Channel Partner</span>
+        <div class="hero-trust-list">
+          <span class="hero-trust-item">HDFC Bank</span>
+          <span class="hero-trust-dot">&middot;</span>
+          <span class="hero-trust-item">State Bank of India</span>
+          <span class="hero-trust-dot">&middot;</span>
+          <span class="hero-trust-item">ICICI Bank</span>
+          <span class="hero-trust-dot">&middot;</span>
+          <span class="hero-trust-item">Axis Bank</span>
+          <span class="hero-trust-dot">&middot;</span>
+          <span class="hero-trust-item">Kotak Mahindra</span>
+          <span class="hero-trust-dot">&middot;</span>
+          <span class="hero-trust-item">LIC Housing</span>
+          <span class="hero-trust-dot">&middot;</span>
+          <span class="hero-trust-item">AMFI Certified</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SERVICES SECTION
+       ========================================== -->
+  <section id="services" class="light-bg reveal">
+    <div class="container">
+      <div>
+        <span class="services-label">What We Offer</span>
+        <h2>Everything you need, in one place</h2>
+        <p style="color: var(--text-muted); max-width: 600px; font-size: 0.95rem; margin-top: 0.5rem;">
+          Compare criteria across bank parameters or structure wealth portfolios with our certified advisory platforms.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1. Home Loans -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Home Loans</h3>
+          <p class="service-tint-desc">Own your residence with rates matching HDFC, SBI, and Kotak. Doorstep assistance.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#loans" class="service-tint-arrow" onclick="switchLoanTab('home')">&rarr;</a>
+        </div>
+
+        <!-- 2. Mortgage Loans -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Mortgage Loans</h3>
+          <p class="service-tint-desc">Unlock equity value from commercial or residential assets with Loans Against Property (LAP).</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#loans" class="service-tint-arrow" onclick="switchLoanTab('mortgage')">&rarr;</a>
+        </div>
+
+        <!-- 3. Education Loans -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Education Loans</h3>
+          <p class="service-tint-desc">Secure university and higher education funding with study moratorium structures.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#loans" class="service-tint-arrow" onclick="switchLoanTab('education')">&rarr;</a>
+        </div>
+
+        <!-- 4. Car Loans -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Car Loans</h3>
+          <p class="service-tint-desc">Get on-road financing on new SUVs, hatchbacks, or pre-owned vehicles.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#loans" class="service-tint-arrow" onclick="switchLoanTab('car')">&rarr;</a>
+        </div>
+
+        <!-- 5. Business Loans -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Business Loans</h3>
+          <p class="service-tint-desc">Collateral-free term loans, machinery limits, and commercial finance options.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#loans" class="service-tint-arrow" onclick="switchLoanTab('business')">&rarr;</a>
+        </div>
+
+        <!-- 6. Mutual Funds & SIP -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Mutual Funds & SIP</h3>
+          <p class="service-tint-desc">Build wealth with structured portfolios and automated monthly SIP investments.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#sip" class="service-tint-arrow">&rarr;</a>
+        </div>
+
+        <!-- 7. Insurance -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Insurance</h3>
+          <p class="service-tint-desc">Protect your family and business with Term, Health, and General insurance covers.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#contact" class="service-tint-arrow">&rarr;</a>
+        </div>
+
+        <!-- 8. Wealth Management -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Wealth Advisory</h3>
+          <p class="service-tint-desc">Preserve generational capital. Customized allocations and portfolio updates.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#contact" class="service-tint-arrow">&rarr;</a>
+        </div>
+      </div>
+
+      <!-- Centered row for the remaining 3 cards -->
+      <div class="services-grid-centered-row">
+        <!-- 9. Real Estate Advisory -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Real Estate Advisory</h3>
+          <p class="service-tint-desc">Acquire verified plots or commercial locations in Indore with legal document support.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#contact" class="service-tint-arrow">&rarr;</a>
+        </div>
+
+        <!-- 10. Tax Planning -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">Tax Planning</h3>
+          <p class="service-tint-desc">Optimize structural tax outlays under Section 80C, 80D, and capital gain reinvestments.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 17v-2m3 2v-4m3 2v-6m-9 9h12a2 2 0 002-2V9a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#contact" class="service-tint-arrow">&rarr;</a>
+        </div>
+
+        <!-- 11. Loan DSA Partner Services -->
+        <div class="service-tint-card">
+          <h3 class="service-tint-title">DSA Agent Network</h3>
+          <p class="service-tint-desc">Empower regional sub-agents and brokers with access to our bank pipeline portals.</p>
+          <div class="service-tint-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <a href="#contact" class="service-tint-arrow">&rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       DARK CTA STRIP (FIVETRAN BANNER STYLE)
+       ========================================== -->
+  <section class="dark-cta-strip">
+    <div class="container">
+      <div class="dark-cta-flex">
+        <h2 class="dark-cta-title">Get expert advice in less than 24 hours</h2>
+        <a href="#contact" class="btn btn-bright-blue">Book a Free Call &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       WHY CHOOSE US (STATS ROW)
+       ========================================== -->
+  <section class="why-stats-section reveal">
+    <div class="container">
+      <div class="why-stats-grid">
+        <div class="why-stat-col">
+          <span class="why-stat-num">18+</span>
+          <span class="why-stat-lbl">Years Active</span>
+        </div>
+        <div class="why-stat-col">
+          <span class="why-stat-num">500+</span>
+          <span class="why-stat-lbl">Clients Served</span>
+        </div>
+        <div class="why-stat-col">
+          <span class="why-stat-num">20+</span>
+          <span class="why-stat-lbl">Bank Partners</span>
+        </div>
+        <div class="why-stat-col">
+          <span class="why-stat-num">₹100Cr+</span>
+          <span class="why-stat-lbl">Loans Facilitated</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       ABOUT & TIMELINE SECTION
+       ========================================== -->
+  <section id="about" class="reveal">
+    <div class="container">
+      <div class="about-timeline-grid">
+        <div class="about-left-col">
+          <span class="services-label">Who We Are</span>
+          <h2 style="margin-top: 0.5rem;">Built on trust, grown through results</h2>
+          
+          <div class="about-pullquote">
+            "Our mission is to help every family in Indore make smarter financial decisions."
+          </div>
+
+          <p>
+            Amitesh Finserv serves as a trusted Loan DSA (Direct Selling Agent) Partner. We handle document validation, client verification, and bank submissions. We represent all major public and private lenders under one roof, serving as your single point of contact.
+          </p>
+          <p>
+            In addition to loan processing assistance, we act as AMFI registered mutual fund agents and corporate insurance brokers. Whether it's home loan sanctions, tax optimization layouts, or SIP allocations, we guide you every step of the way.
+          </p>
+        </div>
+
+        <!-- Vertical timeline on the right -->
+        <div class="vertical-timeline">
+          <h3 style="font-size: 1.25rem; margin-bottom: 2rem; font-weight: 700;">Milestones History</h3>
+          
+          <!-- 2008 -->
+          <div class="timeline-node">
+            <div class="timeline-dot"></div>
+            <span class="timeline-node-year">2008</span>
+            <p class="timeline-node-text">Started operations in Indore, focusing on home loan files counseling.</p>
+          </div>
+
+          <!-- 2012 -->
+          <div class="timeline-node">
+            <div class="timeline-dot"></div>
+            <span class="timeline-node-year">2012</span>
+            <p class="timeline-node-text">Moved to a multi-bank platform model, securing partnerships with top banks.</p>
+          </div>
+
+          <!-- 2016 -->
+          <div class="timeline-node">
+            <div class="timeline-dot"></div>
+            <span class="timeline-node-year">2016</span>
+            <p class="timeline-node-text">Launched loan distribution partnerships via regional sub-agent networks.</p>
+          </div>
+
+          <!-- 2020 -->
+          <div class="timeline-node">
+            <div class="timeline-dot"></div>
+            <span class="timeline-node-year">2020</span>
+            <p class="timeline-node-text">Started insurance distribution operations (general, life, health insurance).</p>
+          </div>
+
+          <!-- Present -->
+          <div class="timeline-node">
+            <div class="timeline-dot"></div>
+            <span class="timeline-node-year">Present</span>
+            <p class="timeline-node-text">AMFI Registered. Distribution of mutual funds and customized SIP portfolio maps.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       HOW IT WORKS
+       ========================================== -->
+  <section id="how-it-works" class="light-bg reveal">
+    <div class="container" style="position: relative;">
+      <div class="text-center" style="margin-bottom: 1.5rem;">
+        <span class="services-label">Pipeline</span>
+        <h2>How It Works</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">A simple, transparent 3-step pipeline to secure your approvals.</p>
+      </div>
+
+      <div class="how-pipeline-grid">
+        <div class="how-pipeline-dashed"></div>
+
+        <!-- Step 1 -->
+        <div class="how-pipeline-step">
+          <div class="how-pipeline-circle">1</div>
+          <h3 class="how-pipeline-title">Tell us your need</h3>
+          <p class="how-pipeline-desc">Submit your details online. We assess your CIBIL score, requirements, and optimal lenders.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="how-pipeline-step">
+          <div class="how-pipeline-circle">2</div>
+          <h3 class="how-pipeline-title">We find the best match</h3>
+          <p class="how-pipeline-desc">We compile your files, verify your documents, and submit applications to the optimal lenders.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="how-pipeline-step">
+          <div class="how-pipeline-circle">3</div>
+          <h3 class="how-pipeline-title">Get approved & disbursed</h3>
+          <p class="how-pipeline-desc">Your loan receives quick approval and gets disbursed, or your new mutual fund SIP goes live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       LOAN PRODUCTS DETAILED SECTION
+       ========================================== -->
+  <section id="loans" class="reveal">
+    <div class="container">
+      <div>
+        <span class="services-label">Rates & Criteria</span>
+        <h2>Loan Product Matrix</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Select a category below to view indicative interest rates, tenures, and documentation requirements.</p>
+      </div>
+
+      <div class="loan-nav-tabs" role="tablist">
+        <button class="loan-nav-tab active" role="tab" aria-selected="true" aria-controls="panel-home" id="tab-home">Home Loan</button>
+        <button class="loan-nav-tab" role="tab" aria-selected="false" aria-controls="panel-car" id="tab-car">Car Loan</button>
+        <button class="loan-nav-tab" role="tab" aria-selected="false" aria-controls="panel-education" id="tab-education">Education Loan</button>
+        <button class="loan-nav-tab" role="tab" aria-selected="false" aria-controls="panel-business" id="tab-business">Business Loan</button>
+        <button class="loan-nav-tab" role="tab" aria-selected="false" aria-controls="panel-mortgage" id="tab-mortgage">Mortgage Loan (LAP)</button>
+      </div>
+
+      <div class="loan-panels-content">
+        <!-- Home Loan Panel -->
+        <div class="loan-details-panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+          <div class="loan-pane-info">
+            <h3 class="loan-pane-title">Home Loans</h3>
+            <p>
+              Purchase residential flats, build houses, or purchase plots. We submit applications to top government and private banks to secure low floating interest rates.
+            </p>
+            <ul class="loan-check-list">
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>PAN, Aadhaar, and KYC documents</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>Payslips for past 3 months & Form 16 (Salaried)</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>3 Years ITR with Audit computations (Self-Employed)</span>
+              </li>
+            </ul>
+          </div>
+          <div class="loan-summary-card">
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Indicative Interest Rate</span>
+              <span class="loan-summary-val">8.40% - 9.15% p.a.</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Maximum Tenure</span>
+              <span class="loan-summary-val">Up to 30 Years</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Max Loan-to-Value (LTV)</span>
+              <span class="loan-summary-val">Up to 90% of Valuation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Car Loan Panel -->
+        <div class="loan-details-panel" id="panel-car" role="tabpanel" aria-labelledby="tab-car">
+          <div class="loan-pane-info">
+            <h3 class="loan-pane-title">Car & Vehicle Loans</h3>
+            <p>
+              Purchase a new passenger car or pre-owned vehicle with competitive interest rates. Doorstep delivery coordination is managed by our team.
+            </p>
+            <ul class="loan-check-list">
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>Vehicle proforma invoice copy from authorized dealer</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>6 Months active bank account statement files</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>Salary certificates or business proof files</span>
+              </li>
+            </ul>
+          </div>
+          <div class="loan-summary-card">
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Indicative Interest Rate</span>
+              <span class="loan-summary-val">8.75% - 10.50% p.a.</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Maximum Tenure</span>
+              <span class="loan-summary-val">Up to 7 Years</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">LTV Ratio limit</span>
+              <span class="loan-summary-val">Up to 100% of On-road value</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Loan Panel -->
+        <div class="loan-details-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education">
+          <div class="loan-pane-info">
+            <h3 class="loan-pane-title">Education Loans</h3>
+            <p>
+              Fund overseas post-graduate studies or premier national institute courses. Simple moratorium options allow repayment only after graduation.
+            </p>
+            <ul class="loan-check-list">
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>Admission offer letters with fee structure schedules</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>Academic marks sheets (10th, 12th, and Graduation)</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>Co-borrower income verification ITR and KYC</span>
+              </li>
+            </ul>
+          </div>
+          <div class="loan-summary-card">
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Indicative Interest Rate</span>
+              <span class="loan-summary-val">8.85% - 10.75% p.a.</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Moratorium Period</span>
+              <span class="loan-summary-val">Course duration + 1 Year</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Max Limit</span>
+              <span class="loan-summary-val">Up to ₹1.5 Crore</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Loan Panel -->
+        <div class="loan-details-panel" id="panel-business" role="tabpanel" aria-labelledby="tab-business">
+          <div class="loan-pane-info">
+            <h3 class="loan-pane-title">Business & Commercial Loans</h3>
+            <p>
+              Secure collateral-free term loans, machinery limits, or overdraft working capital facilities. We help local enterprises scale.
+            </p>
+            <ul class="loan-check-list">
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>12 Months GST Returns statements</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>2 Years Audited Balance Sheet & ITR computations</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>Business incorporation certificate or Udyam Aadhaar</span>
+              </li>
+            </ul>
+          </div>
+          <div class="loan-summary-card">
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Indicative Interest Rate</span>
+              <span class="loan-summary-val">12.5% - 17.5% p.a.</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Collateral</span>
+              <span class="loan-summary-val">No Security Required</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Funding limit range</span>
+              <span class="loan-summary-val">₹5 Lakh - ₹1 Crore</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mortgage Loan Panel -->
+        <div class="loan-details-panel" id="panel-mortgage" role="tabpanel" aria-labelledby="tab-mortgage">
+          <div class="loan-pane-info">
+            <h3 class="loan-pane-title">Loan Against Property (LAP)</h3>
+            <p>
+              Unlock the market value of residential or commercial properties. Secure high-limit capital for business expansions or asset acquisitions.
+            </p>
+            <ul class="loan-check-list">
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>All title deeds and ownership trace documents</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>Approved layout designs and municipal tax receipts</span>
+              </li>
+              <li class="loan-check-item">
+                <div class="loan-check-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+                <span>ITR and bank files for the past 12 months</span>
+              </li>
+            </ul>
+          </div>
+          <div class="loan-summary-card">
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Indicative Interest Rate</span>
+              <span class="loan-summary-val">9.25% - 11.50% p.a.</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Maximum Tenure</span>
+              <span class="loan-summary-val">Up to 15 Years</span>
+            </div>
+            <div class="loan-summary-row">
+              <span class="loan-summary-lbl">Max LTV Ratio</span>
+              <span class="loan-summary-val">Up to 70% of Valuation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MUTUAL FUNDS & SIP SECTION
+       ========================================== -->
+  <!-- ==========================================
+       MUTUAL FUNDS & SIP SECTION
+       ========================================== -->
+  <section id="sip" class="light-bg reveal">
+    <div class="container">
+      <div class="sip-grid-split">
+        <div class="sip-left-content">
+          <span class="services-label">SIP & Wealth</span>
+          <h2>Grow wealth steadily through automated mutual funds</h2>
+          <p>
+            Systematic Investment Plans (SIP) allow you to allocate fixed capital monthly into selected mutual funds, utilizing compounding growth to reach long-term goals.
+          </p>
+          
+          <ul class="sip-bullet-list">
+            <li class="sip-bullet-item">
+              <div class="sip-bullet-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+              <div>
+                <h4 class="sip-bullet-title">Compounding Wealth</h4>
+                <p class="sip-bullet-desc">Returns earn additional returns over years, expanding your principal corpus.</p>
+              </div>
+            </li>
+            <li class="sip-bullet-item">
+              <div class="sip-bullet-circle"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+              <div>
+                <h4 class="sip-bullet-title">Rupee Cost Averaging</h4>
+                <p class="sip-bullet-desc">Buy more fund units during market corrections, lowering overall purchase cost.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sip-visual-grid">
+          <div class="sip-benefit-card">
+            <h3 class="sip-benefit-card-title">Equity Mutual Funds</h3>
+            <p class="sip-benefit-card-desc">Target long-term capital appreciation by investing in shares of companies across large, mid, and small-caps.</p>
+          </div>
+          <div class="sip-benefit-card">
+            <h3 class="sip-benefit-card-title">Debt Mutual Funds</h3>
+            <p class="sip-benefit-card-desc">Invest in government bonds and corporate debt papers for steady, predictable returns with lower market risk.</p>
+          </div>
+          <div class="sip-benefit-card">
+            <h3 class="sip-benefit-card-title">Hybrid Funds</h3>
+            <p class="sip-benefit-card-desc">Combine equity and debt allocations in a single portfolio to balance capital growth with downside protection.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FINANCIAL CALCULATORS SECTION
+       ========================================== -->
+  <section id="calculators" class="reveal">
+    <div class="container">
+      <div class="calc-section-header">
+        <h2>Financial Calculators</h2>
+        <p>Plan smarter with our free tools</p>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="calc-tab-bar">
+        <button class="calc-pill-tab active" data-calc-target="emi">EMI</button>
+        <button class="calc-pill-tab" data-calc-target="sip">SIP</button>
+        <button class="calc-pill-tab" data-calc-target="lumpsum">Lump Sum</button>
+        <button class="calc-pill-tab" data-calc-target="ppf">PPF</button>
+        <button class="calc-pill-tab" data-calc-target="fd">FD</button>
+        <button class="calc-pill-tab" data-calc-target="eligibility">Loan Eligibility</button>
+      </div>
+
+      <!-- Calculator Card: SIP -->
+      <div class="calc-container" id="calc-sip">
+        <div class="calc-card">
+          <!-- Left: Inputs -->
+          <div class="calc-inputs-col">
+            <div class="calc-input-box">
+              <span class="calc-input-label">Monthly Investment Amount</span>
+              <div class="calc-input-wrapper">
+                <span class="calc-input-prefix">₹</span>
+                <input type="text" id="sip-monthly-input" class="calc-input-field" value="25,000" data-calc-type="sip">
+              </div>
+            </div>
+            
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Investment Duration</span>
+                <span class="calc-slider-val-display" id="sip-years-val">10 Yrs</span>
+              </div>
+              <input type="range" id="sip-years-slider" class="calc-slider-control" min="1" max="30" step="1" value="10" data-calc-type="sip">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">1 Yr</span>
+                <span class="calc-limit-txt">30 Yrs</span>
+              </div>
+            </div>
+
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Expected Return (p.a.)</span>
+                <span class="calc-slider-val-display" id="sip-rate-val">12%</span>
+              </div>
+              <input type="range" id="sip-rate-slider" class="calc-slider-control" min="1" max="40" step="0.5" value="12" data-calc-type="sip">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">1%</span>
+                <span class="calc-limit-txt">40%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Results -->
+          <div class="calc-results-col">
+            <div class="calc-results-header">
+              <span class="calc-result-subtitle" id="sip-duration-subtitle">Total value after 10 years will be</span>
+              <h3 class="calc-result-title" id="sip-total-output">₹ 58,08,477</h3>
+            </div>
+            
+            <div class="calc-chart-and-details">
+              <div class="calc-chart-container">
+                <canvas id="sip-chart" class="calc-chart-canvas" width="180" height="180"></canvas>
+              </div>
+              <div class="calc-details-rows">
+                <div class="calc-detail-row border-blue">
+                  <span class="calc-row-lbl">Invested Amount</span>
+                  <span class="calc-row-val" id="sip-invested-row">₹ 30,00,000</span>
+                </div>
+                <div class="calc-detail-row border-orange">
+                  <span class="calc-row-lbl">Est. Returns</span>
+                  <span class="calc-row-val" id="sip-returns-row">₹ 28,08,477</span>
+                </div>
+              </div>
+            </div>
+            
+            <a href="#contact" class="btn btn-primary btn-orange" style="width: 100%; border-radius: 9999px; text-align: center; display: block; padding: 0.75rem 1rem;">Get Free Consultation</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator Card: EMI -->
+      <div class="calc-container active" id="calc-emi">
+        <div class="calc-card">
+          <!-- Left: Inputs -->
+          <div class="calc-inputs-col">
+            <div class="calc-input-box">
+              <span class="calc-input-label">Loan Amount</span>
+              <div class="calc-input-wrapper">
+                <span class="calc-input-prefix">₹</span>
+                <input type="text" id="emi-amount-input" class="calc-input-field" value="50,00,000" data-calc-type="emi">
+              </div>
+            </div>
+            
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Loan Tenure</span>
+                <span class="calc-slider-val-display" id="emi-years-val">20 Yrs</span>
+              </div>
+              <input type="range" id="emi-years-slider" class="calc-slider-control" min="1" max="30" step="1" value="20" data-calc-type="emi">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">1 Yr</span>
+                <span class="calc-limit-txt">30 Yrs</span>
+              </div>
+            </div>
+
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Interest Rate (p.a.)</span>
+                <span class="calc-slider-val-display" id="emi-rate-val">8.5%</span>
+              </div>
+              <input type="range" id="emi-rate-slider" class="calc-slider-control" min="1" max="20" step="0.1" value="8.5" data-calc-type="emi">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">1%</span>
+                <span class="calc-limit-txt">20%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Results -->
+          <div class="calc-results-col">
+            <div class="calc-results-header">
+              <span class="calc-result-subtitle">Your Monthly EMI will be</span>
+              <h3 class="calc-result-title" id="emi-monthly-output">₹ 43,391</h3>
+            </div>
+            
+            <div class="calc-chart-and-details">
+              <div class="calc-chart-container">
+                <canvas id="emi-chart" class="calc-chart-canvas" width="180" height="180"></canvas>
+              </div>
+              <div class="calc-details-rows">
+                <div class="calc-detail-row border-blue">
+                  <span class="calc-row-lbl">Principal Amount</span>
+                  <span class="calc-row-val" id="emi-principal-row">₹ 50,00,000</span>
+                </div>
+                <div class="calc-detail-row border-orange">
+                  <span class="calc-row-lbl">Total Interest</span>
+                  <span class="calc-row-val" id="emi-interest-row">₹ 54,13,879</span>
+                </div>
+                <div class="calc-detail-row border-gray">
+                  <span class="calc-row-lbl">Total Payment</span>
+                  <span class="calc-row-val bold-text" id="emi-total-row">₹ 1,04,13,879</span>
+                </div>
+              </div>
+            </div>
+            
+            <a href="#contact" class="btn btn-primary" style="width: 100%; border-radius: 9999px; text-align: center; display: block; padding: 0.75rem 1rem;">Apply for Loan</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator Card: Lump Sum -->
+      <div class="calc-container" id="calc-lumpsum">
+        <div class="calc-card">
+          <!-- Left: Inputs -->
+          <div class="calc-inputs-col">
+            <div class="calc-input-box">
+              <span class="calc-input-label">Investment Amount</span>
+              <div class="calc-input-wrapper">
+                <span class="calc-input-prefix">₹</span>
+                <input type="text" id="lump-amount-input" class="calc-input-field" value="1,00,000" data-calc-type="lumpsum">
+              </div>
+            </div>
+            
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Investment Duration</span>
+                <span class="calc-slider-val-display" id="lump-years-val">10 Yrs</span>
+              </div>
+              <input type="range" id="lump-years-slider" class="calc-slider-control" min="1" max="30" step="1" value="10" data-calc-type="lumpsum">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">1 Yr</span>
+                <span class="calc-limit-txt">30 Yrs</span>
+              </div>
+            </div>
+
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Expected Return (p.a.)</span>
+                <span class="calc-slider-val-display" id="lump-rate-val">12%</span>
+              </div>
+              <input type="range" id="lump-rate-slider" class="calc-slider-control" min="1" max="40" step="0.5" value="12" data-calc-type="lumpsum">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">1%</span>
+                <span class="calc-limit-txt">40%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Results -->
+          <div class="calc-results-col">
+            <div class="calc-results-header">
+              <span class="calc-result-subtitle" id="lump-duration-subtitle">Estimated returns after 10 years</span>
+              <h3 class="calc-result-title" id="lump-total-output">₹ 3,10,585</h3>
+            </div>
+            
+            <div class="calc-chart-and-details">
+              <div class="calc-chart-container">
+                <canvas id="lump-chart" class="calc-chart-canvas" width="180" height="180"></canvas>
+              </div>
+              <div class="calc-details-rows">
+                <div class="calc-detail-row border-blue">
+                  <span class="calc-row-lbl">Invested Amount</span>
+                  <span class="calc-row-val" id="lump-invested-row">₹ 1,00,000</span>
+                </div>
+                <div class="calc-detail-row border-orange">
+                  <span class="calc-row-lbl">Est. Gains</span>
+                  <span class="calc-row-val" id="lump-gains-row">₹ 2,10,585</span>
+                </div>
+              </div>
+            </div>
+            
+            <a href="#contact" class="btn btn-primary btn-orange" style="width: 100%; border-radius: 9999px; text-align: center; display: block; padding: 0.75rem 1rem;">Start Investing</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator Card: PPF -->
+      <div class="calc-container" id="calc-ppf">
+        <div class="calc-card">
+          <!-- Left: Inputs -->
+          <div class="calc-inputs-col">
+            <div class="calc-input-box" style="margin-bottom: 0.5rem;">
+              <span class="calc-input-label">Yearly Investment</span>
+              <div class="calc-input-wrapper">
+                <span class="calc-input-prefix">₹</span>
+                <input type="text" id="ppf-amount-input" class="calc-input-field" value="1,50,000" data-calc-type="ppf">
+              </div>
+            </div>
+            <div class="calc-note-box">Max ₹1,50,000/year</div>
+            
+            <div class="calc-toggle-group">
+              <span class="calc-toggle-lbl">Duration (Years)</span>
+              <div class="calc-pill-toggles" id="ppf-duration-toggles">
+                <button class="calc-toggle-btn active" data-value="15">15 Yrs</button>
+                <button class="calc-toggle-btn" data-value="20">20 Yrs</button>
+                <button class="calc-toggle-btn" data-value="25">25 Yrs</button>
+              </div>
+            </div>
+
+            <div class="calc-toggle-group" style="margin-top: 1.25rem;">
+              <span class="calc-toggle-lbl">Interest Rate</span>
+              <span class="calc-info-badge">Current PPF Rate: 7.1% p.a.</span>
+            </div>
+          </div>
+
+          <!-- Right: Results -->
+          <div class="calc-results-col">
+            <div class="calc-results-header">
+              <span class="calc-result-subtitle">Your PPF Maturity Amount</span>
+              <h3 class="calc-result-title" id="ppf-total-output">₹ 40,68,209</h3>
+            </div>
+            
+            <div class="calc-chart-and-details">
+              <div class="calc-chart-container">
+                <canvas id="ppf-chart" class="calc-chart-canvas" width="180" height="180"></canvas>
+              </div>
+              <div class="calc-details-rows">
+                <div class="calc-detail-row border-blue">
+                  <span class="calc-row-lbl">Total Invested</span>
+                  <span class="calc-row-val" id="ppf-invested-row">₹ 22,50,000</span>
+                </div>
+                <div class="calc-detail-row border-green">
+                  <span class="calc-row-lbl">Interest Earned</span>
+                  <span class="calc-row-val" id="ppf-interest-row">₹ 18,18,209</span>
+                </div>
+              </div>
+            </div>
+            
+            <span class="calc-tax-note">EEE Status — Tax-free returns</span>
+            <a href="#contact" class="btn btn-primary" style="width: 100%; border-radius: 9999px; text-align: center; display: block; padding: 0.75rem 1rem;">Talk to Our Advisor</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator Card: FD -->
+      <div class="calc-container" id="calc-fd">
+        <div class="calc-card">
+          <!-- Left: Inputs -->
+          <div class="calc-inputs-col">
+            <div class="calc-input-box">
+              <span class="calc-input-label">FD Amount</span>
+              <div class="calc-input-wrapper">
+                <span class="calc-input-prefix">₹</span>
+                <input type="text" id="fd-amount-input" class="calc-input-field" value="1,00,000" data-calc-type="fd">
+              </div>
+            </div>
+            
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Tenure</span>
+                <span class="calc-slider-val-display" id="fd-years-val">5 Yrs</span>
+              </div>
+              <input type="range" id="fd-years-slider" class="calc-slider-control" min="1" max="10" step="1" value="5" data-calc-type="fd">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">1 Yr</span>
+                <span class="calc-limit-txt">10 Yrs</span>
+              </div>
+            </div>
+
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Interest Rate (p.a.)</span>
+                <span class="calc-slider-val-display" id="fd-rate-val">6.5%</span>
+              </div>
+              <input type="range" id="fd-rate-slider" class="calc-slider-control" min="4" max="9" step="0.1" value="6.5" data-calc-type="fd">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">4%</span>
+                <span class="calc-limit-txt">9%</span>
+              </div>
+            </div>
+
+            <div class="calc-toggle-group">
+              <span class="calc-toggle-lbl">Compounding Frequency</span>
+              <div class="calc-pill-toggles" id="fd-compounding-toggles">
+                <button class="calc-toggle-btn" data-value="12">Monthly</button>
+                <button class="calc-toggle-btn active" data-value="4">Quarterly</button>
+                <button class="calc-toggle-btn" data-value="2">Half-yearly</button>
+                <button class="calc-toggle-btn" data-value="1">Yearly</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Results -->
+          <div class="calc-results-col">
+            <div class="calc-results-header">
+              <span class="calc-result-subtitle">Your FD Maturity Amount</span>
+              <h3 class="calc-result-title" id="fd-total-output">₹ 1,38,042</h3>
+            </div>
+            
+            <div class="calc-chart-and-details">
+              <div class="calc-chart-container">
+                <canvas id="fd-chart" class="calc-chart-canvas" width="180" height="180"></canvas>
+              </div>
+              <div class="calc-details-rows">
+                <div class="calc-detail-row border-blue">
+                  <span class="calc-row-lbl">Principal Amount</span>
+                  <span class="calc-row-val" id="fd-principal-row">₹ 1,00,000</span>
+                </div>
+                <div class="calc-detail-row border-orange">
+                  <span class="calc-row-lbl">Interest Earned</span>
+                  <span class="calc-row-val" id="fd-interest-row">₹ 38,042</span>
+                </div>
+              </div>
+            </div>
+            
+            <span class="calc-yield-note" id="fd-yield-display">Effective Annual Yield: 7.61%</span>
+            <a href="#contact" class="btn btn-primary" style="width: 100%; border-radius: 9999px; text-align: center; display: block; padding: 0.75rem 1rem;">Explore FD Options</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator Card: Loan Eligibility -->
+      <div class="calc-container" id="calc-eligibility">
+        <div class="calc-card">
+          <!-- Left: Inputs -->
+          <div class="calc-inputs-col">
+            <div class="calc-input-box">
+              <span class="calc-input-label">Monthly Net Income</span>
+              <div class="calc-input-wrapper">
+                <span class="calc-input-prefix">₹</span>
+                <input type="text" id="elig-income-input" class="calc-input-field" value="50,000" data-calc-type="eligibility">
+              </div>
+            </div>
+            
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Existing EMIs (if any)</span>
+                <span class="calc-slider-val-display" id="elig-emis-val">₹ 0</span>
+              </div>
+              <input type="range" id="elig-emis-slider" class="calc-slider-control" min="0" max="100000" step="1000" value="0" data-calc-type="eligibility">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">₹0</span>
+                <span class="calc-limit-txt">₹1L</span>
+              </div>
+            </div>
+
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Loan Tenure</span>
+                <span class="calc-slider-val-display" id="elig-years-val">20 Yrs</span>
+              </div>
+              <input type="range" id="elig-years-slider" class="calc-slider-control" min="1" max="30" step="1" value="20" data-calc-type="eligibility">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">1 Yr</span>
+                <span class="calc-limit-txt">30 Yrs</span>
+              </div>
+            </div>
+
+            <div class="calc-slider-group">
+              <div class="calc-slider-header">
+                <span class="calc-slider-lbl">Interest Rate (p.a.)</span>
+                <span class="calc-slider-val-display" id="elig-rate-val">8.5%</span>
+              </div>
+              <input type="range" id="elig-rate-slider" class="calc-slider-control" min="6" max="18" step="0.1" value="8.5" data-calc-type="eligibility">
+              <div class="calc-slider-limits">
+                <span class="calc-limit-txt">6%</span>
+                <span class="calc-limit-txt">18%</span>
+              </div>
+            </div>
+
+            <div class="calc-toggle-group">
+              <span class="calc-toggle-lbl">Loan Type</span>
+              <div class="calc-pill-toggles" id="elig-type-toggles">
+                <button class="calc-toggle-btn active" data-value="home">Home Loan</button>
+                <button class="calc-toggle-btn" data-value="car">Car Loan</button>
+                <button class="calc-toggle-btn" data-value="personal">Personal Loan</button>
+                <button class="calc-toggle-btn" data-value="business">Business Loan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Results -->
+          <div class="calc-results-col">
+            <div class="calc-results-header">
+              <span class="calc-result-subtitle">You may be eligible for a loan of</span>
+              <h3 class="calc-result-title" id="elig-loan-output">₹ 17,28,506</h3>
+              <span class="calc-disclaimer" style="margin-top: 0.15rem; display: block;">Based on 50% FOIR (Fixed Obligation to Income Ratio)</span>
+            </div>
+            
+            <div class="calc-breakdown-card">
+              <div class="calc-breakdown-row">
+                <span class="calc-breakdown-lbl">Max EMI Capacity (50% Income)</span>
+                <span class="calc-breakdown-val" id="elig-maxemi-row">₹ 25,000</span>
+              </div>
+              <div class="calc-breakdown-row">
+                <span class="calc-breakdown-lbl">Available EMI (After EMIs)</span>
+                <span class="calc-breakdown-val" id="elig-availableemi-row">₹ 15,000</span>
+              </div>
+              <div class="calc-breakdown-row">
+                <span class="calc-breakdown-lbl">Eligible Loan Amount</span>
+                <span class="calc-breakdown-val blue-highlight" id="elig-eligible-row">₹ 17,28,506</span>
+              </div>
+            </div>
+            
+            <a href="#contact" class="btn btn-primary btn-orange" style="width: 100%; border-radius: 9999px; text-align: center; display: block; padding: 0.75rem 1rem;">Check My Eligibility</a>
+            <p class="calc-disclaimer">
+              This is an estimate. Actual eligibility depends on credit score, employer, and bank policies.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       TESTIMONIALS
+       ========================================== -->
+  <section id="testimonials" class="reveal">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 2rem;">
+        <span class="services-label">Client Stories</span>
+        <h2>What our clients say</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem;">Verified financial journey accounts from Indore families.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Card 1 -->
+        <div class="testimonial-card">
+          <div class="test-rating">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="test-quote">
+            "I wanted a Home Loan for our flat in Vijay Nagar. Amitesh Finserv explained everything, picked the bank with the lowest interest rate, and handled all of the document processing. Excellent service!"
+          </p>
+          <div class="test-client-block">
+            <div class="test-avatar-circle">RS</div>
+            <div class="test-client-info">
+              <span class="test-client-name">Rajesh Sharma</span>
+              <span class="test-client-city">Business Owner, Indore</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="testimonial-card">
+          <div class="test-rating">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="test-quote">
+            "They set up our corporate employee health insurance plan and my family SIP accounts. Very professional team. Highly recommended for complete wealth advisory."
+          </p>
+          <div class="test-client-block">
+            <div class="test-avatar-circle green">PP</div>
+            <div class="test-client-info">
+              <span class="test-client-name">Priyanka Patel</span>
+              <span class="test-client-city">IT Project Lead, Indore</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="testimonial-card">
+          <div class="test-rating">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <p class="test-quote">
+            "Getting a collateral-free business loan as a startup was difficult until we reached out to Amitesh Finserv. They matched us with a startup-friendly NBFC and secured the capital."
+          </p>
+          <div class="test-client-block">
+            <div class="test-avatar-circle purple">AV</div>
+            <div class="test-client-info">
+              <span class="test-client-name">Amit Verma</span>
+              <span class="test-client-city">Founder, Tech Startup, Indore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CONTACT SECTION & FORM
+       ========================================== -->
+  <section id="contact" class="white-section reveal">
+    <div class="container">
+      <div class="contact-card-centered">
+        <span class="services-label">Get In Touch</span>
+        <h2>Let's plan your finances together</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.5rem; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Reach out to our registered office directly via Phone, WhatsApp, or Email.
+        </p>
+
+        <ul class="contact-details-list-horizontal">
+          <li class="contact-details-item-card">
+            <div class="contact-icon-circle-lg">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <h4>Registered Office</h4>
+            <p>Office No. 104 - 105, Sterling Arcade, Race Course Rd, Near Janjeerwala Square, Opposite B.B.C, New Palasia, Indore, Madhya Pradesh 452003</p>
+          </li>
+
+          <li class="contact-details-item-card">
+            <div class="contact-icon-circle-lg">
+              <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+            </div>
+            <h4>Phone & Whatsapp</h4>
+            <p><a href="tel:+919926677727">+91 99266 77727</a></p>
+          </li>
+
+          <li class="contact-details-item-card">
+            <div class="contact-icon-circle-lg">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <h4>Email Address</h4>
+            <p><a href="mailto:amiteshfinserv@gmail.com">amiteshfinserv@gmail.com</a></p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid-layout">
+        <div class="footer-col-brand">
+          <a href="#hero" class="logo-container footer-brand-title" aria-label="Amitesh Finserv Home">
+            <div class="logo-diamond" style="background-color: var(--accent);"></div>
+            <span class="logo-brand" style="color: #FFFFFF;">Amitesh</span>
+            <span class="logo-sub">Finserv</span>
+          </a>
+          <p class="footer-tagline-text">
+            Indore's trusted loan DSA partner and AMFI-registered wealth distributor, matching borrowers with optimal loan structures since 2008.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-list-items">
+            <li class="footer-link-node"><a href="#about">About Our Firm</a></li>
+            <li class="footer-link-node"><a href="#services">Our Services</a></li>
+            <li class="footer-link-node"><a href="#how-it-works">How It Works</a></li>
+            <li class="footer-link-node"><a href="#loans">Loans</a></li>
+            <li class="footer-link-node"><a href="#sip">Mutual Funds</a></li>
+            <li class="footer-link-node"><a href="#calculators">Calculators</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Loan Services</h4>
+          <ul class="footer-list-items">
+            <li class="footer-link-node"><a href="#loans" onclick="switchLoanTab('home')">Home Loans</a></li>
+            <li class="footer-link-node"><a href="#loans" onclick="switchLoanTab('car')">Car Loans</a></li>
+            <li class="footer-link-node"><a href="#loans" onclick="switchLoanTab('education')">Education Loans</a></li>
+            <li class="footer-link-node"><a href="#loans" onclick="switchLoanTab('business')">Business Loans</a></li>
+            <li class="footer-link-node"><a href="#loans" onclick="switchLoanTab('mortgage')">Mortgage Loans (LAP)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Contact Info</h4>
+          <ul class="footer-list-items">
+            <li class="footer-contact-info-node">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span>Office No. 104 - 105, Sterling Arcade, Race Course Rd, Near Janjeerwala Square, Opposite B.B.C, New Palasia, Indore, Madhya Pradesh 452003</span>
+            </li>
+            <li class="footer-contact-info-node">
+              <svg viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/></svg>
+              <span><a href="tel:+919926677727" style="color: inherit;">+91 99266 77727</a></span>
+            </li>
+            <li class="footer-contact-info-node">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <span><a href="mailto:amiteshfinserv@gmail.com" style="color: inherit;">amiteshfinserv@gmail.com</a></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-strip">
+        <span class="footer-copy-text">&copy; 2008–2025 Amitesh Finserv. All rights reserved. Registered DSA Channel Partner.</span>
+        <span class="footer-compliance-text">AMFI Registered Agent · Partnered with Major Banks & NBFCs</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      /* 1. MOBILE MENU TOGGLE */
+      const mobileToggle = document.querySelector('.mobile-toggle');
+      const navMenu = document.querySelector('.nav-menu');
+
+      mobileToggle.addEventListener('click', () => {
+        const isOpen = navMenu.classList.contains('open');
+        navMenu.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', !isOpen);
+      });
+
+      // Close mobile menu when clicking nav links
+      const navLinks = document.querySelectorAll('.nav-link, .nav-btn');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+
+      /* 2. DYNAMIC ACTIVE LINKS ON SCROLL */
+      const sections = document.querySelectorAll('section[id]');
+      const scrollObserverOptions = {
+        root: null,
+        rootMargin: '-30% 0px -55% 0px',
+        threshold: 0
+      };
+
+      const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const sectionId = entry.target.getAttribute('id');
+            const activeLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            if (activeLink) {
+              activeLink.classList.add('active');
+            }
+          }
+        });
+      }, scrollObserverOptions);
+
+      sections.forEach(section => scrollObserver.observe(section));
+
+
+      /* 3. SCROLL REVEAL ANIMATIONS (INTERSECTION OBSERVER) */
+      const reveals = document.querySelectorAll('.reveal');
+      const revealObserverOptions = {
+        root: null,
+        rootMargin: '0px 0px -15% 0px',
+        threshold: 0.1
+      };
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, revealObserverOptions);
+
+      reveals.forEach(element => revealObserver.observe(element));
+
+
+      /* 4. LOAN PRODUCT TABS SELECTOR */
+      const tabButtons = document.querySelectorAll('.loan-nav-tab');
+      const loanPanels = document.querySelectorAll('.loan-details-panel');
+
+      window.switchLoanTab = function(type) {
+        tabButtons.forEach(btn => {
+          btn.classList.remove('active');
+          btn.setAttribute('aria-selected', 'false');
+        });
+
+        loanPanels.forEach(panel => {
+          panel.classList.remove('active');
+        });
+
+        const targetBtn = document.getElementById(`tab-${type}`);
+        const targetPanel = document.getElementById(`panel-${type}`);
+
+        if (targetBtn && targetPanel) {
+          targetBtn.classList.add('active');
+          targetBtn.setAttribute('aria-selected', 'true');
+          targetPanel.classList.add('active');
+        }
+      };
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('id').replace('tab-', '');
+          switchLoanTab(type);
+        });
+      });
+
+
+      /* 5. INTERACTIVE MUTUAL FUNDS & SIP CALCULATOR */
+      /* 5. INTERACTIVE FINANCIAL CALCULATORS */
+      function formatIndian(num) {
+        return Math.round(num).toLocaleString('en-IN');
+      }
+
+      // Helper to strip non-digit characters and commas from inputs on focus
+      function onInputFocus(input) {
+        const rawVal = input.value.replace(/,/g, '');
+        input.value = rawVal;
+        input.type = 'number';
+      }
+
+      // Helper to validate, format with commas, and update UI on blur
+      function onInputBlur(input, min, max, defaultValue) {
+        input.type = 'text';
+        let val = parseFloat(input.value.replace(/,/g, ''));
+        if (isNaN(val)) {
+          val = defaultValue;
+        }
+        if (min !== undefined && val < min) val = min;
+        if (max !== undefined && val > max) val = max;
+
+        input.value = formatIndian(val);
+        
+        // Trigger calculation
+        const type = input.dataset.calcType;
+        calculateAndDraw(type);
+      }
+
+      function updateSliderFill(slider) {
+        const min = parseFloat(slider.min) || 0;
+        const max = parseFloat(slider.max) || 100;
+        const val = parseFloat(slider.value) || 0;
+        const percentage = ((val - min) / (max - min)) * 100;
+        slider.style.background = `linear-gradient(to right, #2563EB 0%, #2563EB ${percentage}%, #E5E7EB ${percentage}%, #E5E7EB 100%)`;
+      }
+
+      const canvasAnimStates = {};
+
+      function animateDonutChart(canvasId, targetValue1, targetValue2, color1, color2) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+
+        if (!canvasAnimStates[canvasId]) {
+          canvasAnimStates[canvasId] = { val1: 0, val2: 0 };
+        }
+
+        const state = canvasAnimStates[canvasId];
+        const startVal1 = state.val1;
+        const startVal2 = state.val2;
+        const diffVal1 = targetValue1 - startVal1;
+        const diffVal2 = targetValue2 - startVal2;
+
+        const duration = 250; // 250ms
+        let startTime = null;
+
+        function step(timestamp) {
+          if (!startTime) startTime = timestamp;
+          const progress = Math.min((timestamp - startTime) / duration, 1);
+          const ease = progress * (2 - progress); // quadratic ease-out
+
+          const curVal1 = startVal1 + diffVal1 * ease;
+          const curVal2 = startVal2 + diffVal2 * ease;
+
+          state.val1 = curVal1;
+          state.val2 = curVal2;
+
+          drawDonutChartDirect(canvas, curVal1, curVal2, color1, color2);
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      function drawDonutChartDirect(canvas, value1, value2, color1, color2) {
+        const ctx = canvas.getContext('2d');
+        const width = 180;
+        const height = 180;
+
+        const dpr = window.devicePixelRatio || 1;
+        if (canvas.width !== width * dpr) {
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.scale(dpr, dpr);
+        }
+
+        const total = value1 + value2;
+        ctx.clearRect(0, 0, width, height);
+
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const radius = 55;
+        const lineWidth = 22;
+
+        ctx.lineWidth = lineWidth;
+        ctx.lineCap = 'butt';
+
+        if (total <= 0) {
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+          ctx.strokeStyle = '#E5E7EB';
+          ctx.stroke();
+          return;
+        }
+
+        const ratio1 = value1 / total;
+        const startAngle = -Math.PI / 2;
+        const angle1 = ratio1 * 2 * Math.PI;
+
+        // Segment 1
+        if (ratio1 > 0) {
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, radius, startAngle, startAngle + angle1);
+          ctx.strokeStyle = color1;
+          ctx.stroke();
+        }
+
+        // Segment 2
+        if (ratio1 < 1) {
+          ctx.beginPath();
+          ctx.arc(centerX, centerY, radius, startAngle + angle1, startAngle + 2 * Math.PI);
+          ctx.strokeStyle = color2;
+          ctx.stroke();
+        }
+      }
+
+      function calculateAndDraw(type) {
+        if (type === 'sip') {
+          const mInput = document.getElementById('sip-monthly-input');
+          const mSlider = document.getElementById('sip-years-slider');
+          const rSlider = document.getElementById('sip-rate-slider');
+          
+          let monthlyVal = parseFloat(mInput.value.replace(/,/g, ''));
+          if (isNaN(monthlyVal)) monthlyVal = 25000;
+          
+          const years = parseInt(mSlider.value);
+          const rate = parseFloat(rSlider.value);
+
+          // Update slider displays
+          document.getElementById('sip-years-val').textContent = years + ' Yrs';
+          document.getElementById('sip-rate-val').textContent = rate + '%';
+          document.getElementById('sip-duration-subtitle').textContent = `Total value after ${years} years will be`;
+
+          // Formula: M * [((1+r)^n - 1)/r] * (1+r)
+          const monthlyRate = (rate / 12) / 100;
+          const totalMonths = years * 12;
+          let totalValue = 0;
+          if (monthlyRate === 0) {
+            totalValue = monthlyVal * totalMonths;
+          } else {
+            totalValue = monthlyVal * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate) * (1 + monthlyRate);
+          }
+
+          const invested = monthlyVal * totalMonths;
+          const returns = Math.max(0, totalValue - invested);
+
+          document.getElementById('sip-total-output').textContent = '₹ ' + formatIndian(totalValue);
+          document.getElementById('sip-invested-row').textContent = '₹ ' + formatIndian(invested);
+          document.getElementById('sip-returns-row').textContent = '₹ ' + formatIndian(returns);
+
+          animateDonutChart('sip-chart', invested, returns, '#2563EB', '#F59E0B');
+        }
+        else if (type === 'emi') {
+          const amtInput = document.getElementById('emi-amount-input');
+          const tSlider = document.getElementById('emi-years-slider');
+          const rSlider = document.getElementById('emi-rate-slider');
+
+          let principal = parseFloat(amtInput.value.replace(/,/g, ''));
+          if (isNaN(principal)) principal = 5000000;
+
+          const tenure = parseInt(tSlider.value);
+          const rate = parseFloat(rSlider.value);
+
+          document.getElementById('emi-years-val').textContent = tenure + ' Yrs';
+          document.getElementById('emi-rate-val').textContent = rate + '%';
+
+          // Formula: EMI = P * r * (1+r)^n / ((1+r)^n - 1)
+          const monthlyRate = (rate / 12) / 100;
+          const totalMonths = tenure * 12;
+
+          let emi = 0;
+          if (monthlyRate === 0) {
+            emi = principal / totalMonths;
+          } else {
+            emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+          }
+
+          const totalPayment = emi * totalMonths;
+          const totalInterest = Math.max(0, totalPayment - principal);
+
+          document.getElementById('emi-monthly-output').textContent = '₹ ' + formatIndian(emi);
+          document.getElementById('emi-principal-row').textContent = '₹ ' + formatIndian(principal);
+          document.getElementById('emi-interest-row').textContent = '₹ ' + formatIndian(totalInterest);
+          document.getElementById('emi-total-row').textContent = '₹ ' + formatIndian(totalPayment);
+
+          animateDonutChart('emi-chart', principal, totalInterest, '#2563EB', '#F59E0B');
+        }
+        else if (type === 'lumpsum') {
+          const amtInput = document.getElementById('lump-amount-input');
+          const tSlider = document.getElementById('lump-years-slider');
+          const rSlider = document.getElementById('lump-rate-slider');
+
+          let principal = parseFloat(amtInput.value.replace(/,/g, ''));
+          if (isNaN(principal)) principal = 100000;
+
+          const years = parseInt(tSlider.value);
+          const rate = parseFloat(rSlider.value);
+
+          document.getElementById('lump-years-val').textContent = years + ' Yrs';
+          document.getElementById('lump-rate-val').textContent = rate + '%';
+          document.getElementById('lump-duration-subtitle').textContent = `Estimated returns after ${years} years`;
+
+          // Formula: A = P * (1 + r/100)^n
+          const totalValue = principal * Math.pow(1 + (rate / 100), years);
+          const gains = Math.max(0, totalValue - principal);
+
+          document.getElementById('lump-total-output').textContent = '₹ ' + formatIndian(totalValue);
+          document.getElementById('lump-invested-row').textContent = '₹ ' + formatIndian(principal);
+          document.getElementById('lump-gains-row').textContent = '₹ ' + formatIndian(gains);
+
+          animateDonutChart('lump-chart', principal, gains, '#2563EB', '#F59E0B');
+        }
+        else if (type === 'ppf') {
+          const amtInput = document.getElementById('ppf-amount-input');
+          
+          let yearlyAmount = parseFloat(amtInput.value.replace(/,/g, ''));
+          if (isNaN(yearlyAmount)) yearlyAmount = 150000;
+
+          if (yearlyAmount > 150000) {
+            yearlyAmount = 150000;
+            amtInput.value = formatIndian(yearlyAmount);
+          }
+
+          const activeBtn = document.querySelector('#ppf-duration-toggles .calc-toggle-btn.active');
+          const years = parseInt(activeBtn ? activeBtn.dataset.value : 15);
+          const rate = 7.1;
+
+          // Formula: PPF = A * [((1 + r)^n - 1) / r] * (1 + r)
+          const r = rate / 100;
+          let totalValue = 0;
+          for (let i = 1; i <= years; i++) {
+            totalValue = (totalValue + yearlyAmount) * (1 + r);
+          }
+
+          const invested = yearlyAmount * years;
+          const interest = Math.max(0, totalValue - invested);
+
+          document.getElementById('ppf-total-output').textContent = '₹ ' + formatIndian(totalValue);
+          document.getElementById('ppf-invested-row').textContent = '₹ ' + formatIndian(invested);
+          document.getElementById('ppf-interest-row').textContent = '₹ ' + formatIndian(interest);
+
+          animateDonutChart('ppf-chart', invested, interest, '#2563EB', '#10B981');
+        }
+        else if (type === 'fd') {
+          const amtInput = document.getElementById('fd-amount-input');
+          const tSlider = document.getElementById('fd-years-slider');
+          const rSlider = document.getElementById('fd-rate-slider');
+
+          let principal = parseFloat(amtInput.value.replace(/,/g, ''));
+          if (isNaN(principal)) principal = 100000;
+
+          const years = parseInt(tSlider.value);
+          const rate = parseFloat(rSlider.value);
+
+          document.getElementById('fd-years-val').textContent = years + ' Yrs';
+          document.getElementById('fd-rate-val').textContent = rate + '%';
+
+          const activeBtn = document.querySelector('#fd-compounding-toggles .calc-toggle-btn.active');
+          const freq = parseInt(activeBtn ? activeBtn.dataset.value : 4);
+
+          // Formula: A = P * (1 + r/n)^(n*t)
+          const r = rate / 100;
+          const totalValue = principal * Math.pow(1 + (r / freq), freq * years);
+          const interest = Math.max(0, totalValue - principal);
+
+          const yieldVal = (Math.pow(1 + (r / freq), freq) - 1) * 100;
+
+          document.getElementById('fd-total-output').textContent = '₹ ' + formatIndian(totalValue);
+          document.getElementById('fd-principal-row').textContent = '₹ ' + formatIndian(principal);
+          document.getElementById('fd-interest-row').textContent = '₹ ' + formatIndian(interest);
+          document.getElementById('fd-yield-display').textContent = `Effective Annual Yield: ${yieldVal.toFixed(2)}%`;
+
+          animateDonutChart('fd-chart', principal, interest, '#2563EB', '#F59E0B');
+        }
+        else if (type === 'eligibility') {
+          const incInput = document.getElementById('elig-income-input');
+          const emisSlider = document.getElementById('elig-emis-slider');
+          const tSlider = document.getElementById('elig-years-slider');
+          const rSlider = document.getElementById('elig-rate-slider');
+
+          let income = parseFloat(incInput.value.replace(/,/g, ''));
+          if (isNaN(income)) income = 50000;
+
+          document.getElementById('elig-income-val').textContent = '₹ ' + formatIndian(income);
+
+          // Limit existing EMIs to income
+          emisSlider.max = income;
+          
+          const emis = parseFloat(emisSlider.value);
+          const tenure = parseInt(tSlider.value);
+          const rate = parseFloat(rSlider.value);
+
+          document.getElementById('elig-emis-val').textContent = '₹ ' + formatIndian(emis);
+          document.getElementById('elig-years-val').textContent = tenure + ' Yrs';
+          document.getElementById('elig-rate-val').textContent = rate + '%';
+
+          const maxEmi = income * 0.50;
+          const availEmi = Math.max(0, maxEmi - emis);
+          
+          const monthlyRate = (rate / 12) / 100;
+          const totalMonths = tenure * 12;
+          
+          let eligibleLoan = 0;
+          if (availEmi > 0) {
+            if (monthlyRate === 0) {
+              eligibleLoan = availEmi * totalMonths;
+            } else {
+              eligibleLoan = availEmi * (Math.pow(1 + monthlyRate, totalMonths) - 1) / (monthlyRate * Math.pow(1 + monthlyRate, totalMonths));
+            }
+          }
+
+          document.getElementById('elig-loan-output').textContent = '₹ ' + formatIndian(eligibleLoan);
+          document.getElementById('elig-maxemi-row').textContent = '₹ ' + formatIndian(maxEmi);
+          document.getElementById('elig-availableemi-row').textContent = '₹ ' + formatIndian(availEmi);
+          document.getElementById('elig-eligible-row').textContent = '₹ ' + formatIndian(eligibleLoan);
+        }
+      }
+
+      // Tab switching
+      const calcTabs = document.querySelectorAll('.calc-pill-tab');
+      calcTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          calcTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          const target = tab.dataset.calcTarget;
+          document.querySelectorAll('.calc-container').forEach(c => c.classList.remove('active'));
+          
+          const targetContainer = document.getElementById(`calc-${target}`);
+          if (targetContainer) {
+            targetContainer.classList.add('active');
+            calculateAndDraw(target);
+          }
+        });
+      });
+
+      // Slider listener binding
+      const sliders = document.querySelectorAll('.calc-slider-control');
+      sliders.forEach(slider => {
+        updateSliderFill(slider);
+        slider.addEventListener('input', () => {
+          updateSliderFill(slider);
+          calculateAndDraw(slider.dataset.calcType);
+        });
+      });
+
+      // Input field blur/focus binding
+      const calcInputs = document.querySelectorAll('.calc-input-field');
+      calcInputs.forEach(input => {
+        let min = 100;
+        let max = 100000000;
+        let def = 10000;
+        
+        if (input.id === 'sip-monthly-input') { min = 500; max = 1000000; def = 25000; }
+        else if (input.id === 'emi-amount-input') { min = 50000; max = 100000000; def = 5000000; }
+        else if (input.id === 'lump-amount-input') { min = 1000; max = 100000000; def = 100000; }
+        else if (input.id === 'ppf-amount-input') { min = 500; max = 150000; def = 150000; }
+        else if (input.id === 'fd-amount-input') { min = 1000; max = 100000000; def = 100000; }
+        else if (input.id === 'elig-income-input') { min = 5000; max = 500000; def = 50000; }
+
+        input.addEventListener('focus', () => onInputFocus(input));
+        input.addEventListener('blur', () => onInputBlur(input, min, max, def));
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            input.blur();
+          }
+        });
+      });
+
+      // PPF Duration Toggles
+      const ppfToggles = document.querySelectorAll('#ppf-duration-toggles .calc-toggle-btn');
+      ppfToggles.forEach(btn => {
+        btn.addEventListener('click', () => {
+          ppfToggles.forEach(t => t.classList.remove('active'));
+          btn.classList.add('active');
+          calculateAndDraw('ppf');
+        });
+      });
+
+      // FD Compounding Toggles
+      const fdToggles = document.querySelectorAll('#fd-compounding-toggles .calc-toggle-btn');
+      fdToggles.forEach(btn => {
+        btn.addEventListener('click', () => {
+          fdToggles.forEach(t => t.classList.remove('active'));
+          btn.classList.add('active');
+          calculateAndDraw('fd');
+        });
+      });
+
+      // Loan Eligibility Type Toggles
+      const eligToggles = document.querySelectorAll('#elig-type-toggles .calc-toggle-btn');
+      eligToggles.forEach(btn => {
+        btn.addEventListener('click', () => {
+          eligToggles.forEach(t => t.classList.remove('active'));
+          btn.classList.add('active');
+          
+          const type = btn.dataset.value;
+          const rateSlider = document.getElementById('elig-rate-slider');
+          const tenureSlider = document.getElementById('elig-years-slider');
+          
+          if (type === 'home') {
+            rateSlider.value = 8.5;
+            tenureSlider.value = 20;
+          } else if (type === 'car') {
+            rateSlider.value = 9.5;
+            tenureSlider.value = 5;
+          } else if (type === 'personal') {
+            rateSlider.value = 12.5;
+            tenureSlider.value = 3;
+          } else if (type === 'business') {
+            rateSlider.value = 15.0;
+            tenureSlider.value = 5;
+          }
+          
+          updateSliderFill(rateSlider);
+          updateSliderFill(tenureSlider);
+          calculateAndDraw('eligibility');
+        });
+      });
+
+      // Initial trigger
+      calculateAndDraw('emi');
+
+
+      /* 6. CONTACT FORM REMOVED */
+
+    });
+  </script>
+</body>
+</html>
